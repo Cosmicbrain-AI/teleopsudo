@@ -1,0 +1,21 @@
+# Unitree Dex3-1 dexterous hand (7 DoF). Allocation example.
+name: unitree_dex3
+backend: unitree_dex3          # implement + register this backend to use
+n_dof: 7
+dof_names: [thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1]
+transport:
+  cmd_topic: rt/dex3/{side}/cmd
+  state_topic: rt/dex3/{side}/state
+control:
+  default_speed: 1.0
+  position_range: [0.0, 1.0]
+retarget:
+  smoothing: 0.2
+  maps:
+    - {dof: thumb_0,  source: thumb_opp, gain: 1.0, bias: 0.0}
+    - {dof: thumb_1,  source: thumb_curl, gain: 0.6, bias: 0.0}
+    - {dof: thumb_2,  source: thumb_curl, gain: 0.6, bias: 0.0}
+    - {dof: index_0,  source: index_curl, gain: 0.6, bias: 0.0}
+    - {dof: index_1,  source: index_curl, gain: 0.6, bias: 0.0}
+    - {dof: middle_0, source: middle_curl, gain: 0.6, bias: 0.0}
+    - {dof: middle_1, source: middle_curl, gain: 0.6, bias: 0.0}

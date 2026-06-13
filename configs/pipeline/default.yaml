@@ -1,0 +1,34 @@
+# Default pipeline tuning. Balanced for accuracy and smoothness at 120 Hz.
+control_hz: 120.0
+enable_prediction: true
+engage_ramp_s: 1.5
+home_timeout_s: 4.0
+upper_body_only: true          # legs locked until a whole-body policy is set
+auto_calibrate: false
+
+filter:                        # One-Euro adaptive low-pass (per tracked pose)
+  min_cutoff: 1.0              # Hz; lower = smoother at rest
+  beta: 0.02                   # speed coefficient; higher = less lag when moving
+  d_cutoff: 1.0
+
+predictor:
+  enable: true
+  max_horizon_s: 0.08          # cap on how far ahead we extrapolate
+  max_lin_speed: 3.0           # m/s clamp on extrapolated velocity
+  max_ang_speed: 12.0          # rad/s clamp
+
+ik:
+  damping: 1.0e-2              # Levenberg-Marquardt
+  posture_weight: 5.0e-3
+  max_joint_vel: 8.0           # rad/s
+  pos_weight: 1.0
+  rot_weight: 0.4
+
+safety:
+  max_vel: 12.0                # rad/s
+  max_acc: 200.0               # rad/s^2
+  margin: 0.02                 # rad inside hard joint limits
+
+watchdog:
+  stale_after_s: 0.15
+  lost_after_s: 0.5

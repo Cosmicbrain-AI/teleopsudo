@@ -1,0 +1,13 @@
+# Analytic hand retarget calibration for BrainCo Revo2.
+# Features are computed from the headset's 26-joint hand skeleton:
+#   *_curl   : per-finger flexion in [0,1]
+#   thumb_opp: thumb opposition in [0,1]
+#   spread   : index<->pinky spread in [0,1]
+smoothing: 0.2
+maps:
+  - {dof: thumb,     source: thumb_curl, gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}
+  - {dof: thumb_aux, source: thumb_opp,  gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}
+  - {dof: index,     source: index_curl, gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}
+  - {dof: middle,    source: middle_curl, gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}
+  - {dof: ring,      source: ring_curl,  gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}
+  - {dof: pinky,     source: pinky_curl, gain: 1.0, bias: 0.0, lo: 0.0, hi: 1.0}

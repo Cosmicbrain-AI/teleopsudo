@@ -1,0 +1,22 @@
+# BrainCo Revo2 dexterous hand (6 DoF per hand).
+# DoF order matches brainco_hand_service: [thumb, thumb_aux, index, middle, ring, pinky].
+name: brainco_revo2
+backend: brainco_revo2
+n_dof: 6
+dof_names: [thumb, thumb_aux, index, middle, ring, pinky]
+transport:
+  cmd_topic: rt/brainco/{side}/cmd      # {side} -> left|right
+  state_topic: rt/brainco/{side}/state
+control:
+  default_speed: 1.0          # normalized [0,1]; service recommends 1.0
+  position_range: [0.0, 1.0]  # 0 = open, 1 = closed
+# Analytic retarget calibration: feature -> DoF (gain * feature + bias), clamped.
+retarget:
+  smoothing: 0.2
+  maps:
+    - {dof: thumb,    source: thumb_curl, gain: 1.0, bias: 0.0}
+    - {dof: thumb_aux, source: thumb_opp, gain: 1.0, bias: 0.0}
+    - {dof: index,    source: index_curl, gain: 1.0, bias: 0.0}
+    - {dof: middle,   source: middle_curl, gain: 1.0, bias: 0.0}
+    - {dof: ring,     source: ring_curl, gain: 1.0, bias: 0.0}
+    - {dof: pinky,    source: pinky_curl, gain: 1.0, bias: 0.0}

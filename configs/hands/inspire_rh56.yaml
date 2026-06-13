@@ -1,0 +1,21 @@
+# Inspire RH56 dexterous hand (6 DoF). Allocation example for a second brand.
+# Same brand-agnostic [0,1] interchange; only DoF count/order and calibration differ.
+name: inspire_rh56
+backend: inspire_rh56          # implement + register this backend to use
+n_dof: 6
+dof_names: [pinky, ring, middle, index, thumb_bend, thumb_rot]
+transport:
+  cmd_topic: rt/inspire/{side}/cmd
+  state_topic: rt/inspire/{side}/state
+control:
+  default_speed: 1.0
+  position_range: [0.0, 1.0]
+retarget:
+  smoothing: 0.2
+  maps:
+    - {dof: pinky,      source: pinky_curl, gain: 1.0, bias: 0.0}
+    - {dof: ring,       source: ring_curl, gain: 1.0, bias: 0.0}
+    - {dof: middle,     source: middle_curl, gain: 1.0, bias: 0.0}
+    - {dof: index,      source: index_curl, gain: 1.0, bias: 0.0}
+    - {dof: thumb_bend, source: thumb_curl, gain: 1.0, bias: 0.0}
+    - {dof: thumb_rot,  source: thumb_opp, gain: 1.0, bias: 0.0}

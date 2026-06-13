@@ -1,0 +1,28 @@
+# Core runtime. This is all you need to import the package, run the sim path,
+# and run the test suite and benchmark.
+numpy>=1.24
+
+# Optional extras (install what your deployment needs). Mirrors the
+# optional-dependencies in pyproject.toml. Uncomment as required:
+#
+# Real headset capture (WebXR + WebRTC):
+#   vuer>=0.0.30
+#   aiortc>=1.6
+#   opencv-python>=4.8
+#
+# Accurate kinematics + QP IK:
+#   pin>=2.7
+#   qpsolvers[osqp]>=4.0
+#
+# Whole body policy runtime:
+#   onnxruntime>=1.17
+#
+# Split-host transport:
+#   pyzmq>=25.0
+#   msgpack>=1.0
+#
+# Simulation with dynamics:
+#   mujoco>=3.1
+#
+# Config loading:
+#   pyyaml>=6.0

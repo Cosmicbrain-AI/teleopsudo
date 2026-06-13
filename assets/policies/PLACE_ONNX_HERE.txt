@@ -1,0 +1,2 @@
+Place trained whole body policy ONNX files here (e.g. g1_wbc.onnx).
+See docs/WHOLE_BODY.md for the observation and action contract.

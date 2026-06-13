@@ -1,0 +1,21 @@
+# Template for adding a new humanoid. Copy to <your_robot>.yaml and fill in.
+# See docs/ADDING_A_ROBOT.md for the full walkthrough.
+name: my_humanoid
+backend: my_humanoid          # must match the key passed to register_robot(...)
+transport:
+  dds_domain: 0
+  network_interface: null
+control:
+  default_kp: 40.0
+  default_kd: 1.0
+  weak_motor_indices: []
+joints: []                    # ordered actuated joint names (motor index = position)
+arm:
+  left_frame: left_wrist      # end-effector frame names in your URDF
+  right_frame: right_wrist
+  left_joints: []
+  right_joints: []
+geometry:
+  arm_length_m: 0.55          # shoulder -> wrist, used for human->robot scaling
+  shoulder_width_m: 0.30
+  stand_height_m: 0.70

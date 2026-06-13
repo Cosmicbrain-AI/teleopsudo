@@ -1,0 +1,53 @@
+# Unitree G1 (29-DoF) body configuration.
+# Joint order is the G1 LowCmd motor index map and must match firmware.
+name: unitree_g1_29dof
+backend: unitree_g1
+transport:
+  dds_domain: 0
+  network_interface: null     # e.g. "eth0"; null lets DDS auto-select
+  lowcmd_topic: rt/lowcmd
+  lowstate_topic: rt/lowstate
+control:
+  default_kp: 60.0
+  default_kd: 1.5
+  # Weak motors (wrists) sometimes want lower gains; list indices if needed.
+  weak_motor_indices: []
+joints:
+  - left_hip_pitch
+  - left_hip_roll
+  - left_hip_yaw
+  - left_knee
+  - left_ankle_pitch
+  - left_ankle_roll
+  - right_hip_pitch
+  - right_hip_roll
+  - right_hip_yaw
+  - right_knee
+  - right_ankle_pitch
+  - right_ankle_roll
+  - waist_yaw
+  - waist_roll
+  - waist_pitch
+  - left_shoulder_pitch
+  - left_shoulder_roll
+  - left_shoulder_yaw
+  - left_elbow
+  - left_wrist_roll
+  - left_wrist_pitch
+  - left_wrist_yaw
+  - right_shoulder_pitch
+  - right_shoulder_roll
+  - right_shoulder_yaw
+  - right_elbow
+  - right_wrist_roll
+  - right_wrist_pitch
+  - right_wrist_yaw
+arm:
+  left_frame: left_wrist
+  right_frame: right_wrist
+  left_joints: [left_shoulder_pitch, left_shoulder_roll, left_shoulder_yaw, left_elbow, left_wrist_roll, left_wrist_pitch, left_wrist_yaw]
+  right_joints: [right_shoulder_pitch, right_shoulder_roll, right_shoulder_yaw, right_elbow, right_wrist_roll, right_wrist_pitch, right_wrist_yaw]
+geometry:
+  arm_length_m: 0.55
+  shoulder_width_m: 0.30
+  stand_height_m: 0.70

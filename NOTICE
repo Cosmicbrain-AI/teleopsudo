@@ -1,0 +1,11 @@
+MimicXR
+Copyright 2026 CosmicBrain AI
+
+This product includes software developed at CosmicBrain AI.
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Interoperability note: this project communicates with third party robot and
+headset software (for example Unitree unitree_sdk2_python, BrainCo hand service,
+and WebXR/WebRTC libraries) through their public protocols. Those projects are
+governed by their own licenses and are not included or redistributed here.

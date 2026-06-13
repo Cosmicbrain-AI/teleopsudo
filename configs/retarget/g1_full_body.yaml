@@ -1,0 +1,20 @@
+# Body retargeting for G1 in full-body mode (locomotion + squat driven by the
+# operator, balanced by the whole-body policy). Requires a trained policy.
+locomotion_mode: velocity
+walk_deadzone_m: 0.06
+max_walk_speed: 0.8
+max_yaw_speed: 1.2
+enable_squat: true
+squat_gain: 1.0
+min_root_height: 0.40
+enable_torso_lean: true
+max_torso_pitch: 0.8
+max_torso_roll: 0.4
+robot_arm_length: 0.55
+robot_shoulder_width: 0.30
+robot_stand_height: 0.70
+policy:
+  onnx_path: assets/policies/g1_wbc.onnx
+  obs_dim: 0                   # fill from your trained policy
+  act_dim: 29
+  action_scale: 0.25

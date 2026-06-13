@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimicxr"
+version = "0.1.0"
+description = "Low latency, full body VR teleoperation for humanoid robots"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "CosmicBrain AI" }]
+keywords = ["teleoperation", "humanoid", "robotics", "vr", "webxr", "retargeting"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+
+# Core runtime needs only numpy. Everything else is an optional extra so the
+# stack imports, runs in sim, and is testable on any machine.
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Real headset capture (WebXR + WebRTC), same transport as TeleVision/Vuer.
+xr = ["vuer>=0.0.30", "aiortc>=1.6", "opencv-python>=4.8"]
+# Accurate, fast kinematics + QP IK.
+ik = ["pin>=2.7", "qpsolvers[osqp]>=4.0"]
+# Whole body policy runtime.
+policy = ["onnxruntime>=1.17"]
+# Split-host deployment transport.
+comms = ["pyzmq>=25.0", "msgpack>=1.0"]
+# Simulation backend with dynamics.
+sim = ["mujoco>=3.1"]
+# Config loading.
+config = ["pyyaml>=6.0"]
+# Developer tooling.
+dev = ["pytest>=7.4", "ruff>=0.4"]
+# Everything.
+all = [
+    "vuer>=0.0.30", "aiortc>=1.6", "opencv-python>=4.8",
+    "pin>=2.7", "qpsolvers[osqp]>=4.0",
+    "onnxruntime>=1.17", "pyzmq>=25.0", "msgpack>=1.0",
+    "mujoco>=3.1", "pyyaml>=6.0",
+]
+
+[project.scripts]
+mimicxr-teleop = "mimicxr.app.run_teleop:main"
+mimicxr-bench = "mimicxr.app.bench_latency:main"
+
+[project.urls]
+Documentation = "https://github.com/cosmicbrain-ai/mimicxr/tree/main/docs"
+Source = "https://github.com/cosmicbrain-ai/mimicxr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mimicxr = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E741", "E702"]

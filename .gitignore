@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+.venv/
+venv/
+env/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Secrets and certs (WebXR https)
+cert.pem
+key.pem
+*.pem
+
+# Models and large assets
+*.onnx
+*.engine
+*.urdf.bak
+assets/policies/*.onnx
+
+# Logs and recordings
+*.log
+recordings/
+episodes/

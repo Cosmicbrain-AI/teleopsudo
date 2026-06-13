@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MimicXR reference WebXR client</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0b0e14; color: #e6e6e6; }
+    .wrap { max-width: 640px; margin: 12vh auto; padding: 24px; text-align: center; }
+    h1 { font-weight: 600; letter-spacing: 0.5px; }
+    button {
+      font-size: 18px; padding: 14px 28px; border: 0; border-radius: 10px;
+      background: #3b82f6; color: white; cursor: pointer; margin-top: 16px;
+    }
+    button:disabled { background: #334155; cursor: not-allowed; }
+    #status { margin-top: 20px; font-size: 14px; color: #94a3b8; min-height: 20px; }
+    code { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>MimicXR WebXR client</h1>
+    <p>Reference capture client. Streams head and hand tracking to the server
+       over a WebSocket. Use a WebXR capable headset browser.</p>
+    <button id="enter" disabled>Enter VR</button>
+    <div id="status">Checking WebXR support...</div>
+    <p style="margin-top:32px; font-size:13px; color:#64748b;">
+      Server endpoint: <code id="ep"></code>
+    </p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

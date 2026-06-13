@@ -1,0 +1,23 @@
+# Two service example: the retarget host (PC1) and the robot driver host (PC2),
+# connected by the ZeroMQ command bridge. For a single machine, just run the
+# `teleop` service. Hardware access (DDS, USB) needs host networking and devices,
+# shown commented below.
+services:
+  teleop:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: mimicxr:latest
+    entrypoint: ["mimicxr-teleop"]
+    command: ["--robot", "sim", "--xr", "synthetic", "--auto-calibrate", "--duration", "10"]
+    # For real hardware, the robot driver typically needs host networking for DDS:
+    # network_mode: host
+    # devices:
+    #   - "/dev/ttyUSB0:/dev/ttyUSB0"   # serial hand bridge, if applicable
+
+  bench:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: mimicxr:latest
+    command: ["--ticks", "2000", "--hz", "120"]

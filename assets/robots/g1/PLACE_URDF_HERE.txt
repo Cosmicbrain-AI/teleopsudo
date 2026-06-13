@@ -1,0 +1,2 @@
+Place the Unitree G1 URDF (e.g. g1_29dof.urdf) and its meshes in this folder,
+then point PinocchioModel at it. See ../../README.md and docs/ADDING_A_ROBOT.md.

@@ -1,0 +1,14 @@
+# Body retargeting for G1 in upper-body mode (legs locked, torso + arms live).
+locomotion_mode: static        # "velocity" | "root_pose" | "static"
+walk_deadzone_m: 0.08
+max_walk_speed: 0.6            # m/s at cmd = +/-1
+max_yaw_speed: 1.0            # rad/s at cmd = +/-1
+enable_squat: true
+squat_gain: 1.0
+min_root_height: 0.45
+enable_torso_lean: true
+max_torso_pitch: 0.7          # rad (forward bend)
+max_torso_roll: 0.35
+robot_arm_length: 0.55
+robot_shoulder_width: 0.30
+robot_stand_height: 0.70
